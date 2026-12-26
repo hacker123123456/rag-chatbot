@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background-color: #faf7f0;
+  background-image: radial-gradient(#e7e0cd 0.6px, transparent 0.6px);
+  background-size: 18px 18px;
+  color: #211f1b;
+}
+
+/* A small tab notch on the top-left of "index card" style panels,
+   evoking a physical library catalog card. Subtle, used sparingly. */
+.catalog-tab {
+  position: relative;
+}
+.catalog-tab::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 18px;
+  width: 34px;
+  height: 8px;
+  background: inherit;
+  border: 1px solid #dcd4c1;
+  border-bottom: none;
+  border-radius: 3px 3px 0 0;
+}
+
+/* Thin scrollbars that match the paper/ink palette instead of the OS default */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cfc6ae transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: #cfc6ae;
+  border-radius: 8px;
+}
+
+@keyframes pulse-dot {
+  0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-2px); }
+}
+.thinking-dot {
+  animation: pulse-dot 1.2s infinite ease-in-out;
+}
